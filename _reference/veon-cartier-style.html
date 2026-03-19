@@ -1,0 +1,2053 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VÉON - Haute Joaillerie</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@200;300;400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #FAF8F5;
+            --beige: #E8DCC8;
+            --light-beige: #F5EFE7;
+            --gold: #C9A961;
+            --dark-gold: #B8941F;
+            --black: #0A0A0A;
+            --grey: #5A5A5A;
+            --light-grey: #EFEFEF;
+            --shadow: rgba(0, 0, 0, 0.08);
+            --shadow-heavy: rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--cream);
+            color: var(--black);
+            overflow-x: hidden;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 0;
+            z-index: 1000;
+            background: rgba(250, 248, 245, 0.98);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(201, 169, 97, 0.15);
+            transition: all 0.4s ease;
+        }
+
+        .nav-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 1.2rem 4%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 400;
+            letter-spacing: 0.4em;
+            color: var(--black);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            padding: 0.5rem 0;
+        }
+
+        .logo:hover {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--black);
+            text-decoration: none;
+            position: relative;
+            transition: color 0.3s ease;
+            font-weight: 400;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1.8rem;
+            align-items: center;
+        }
+
+        .nav-icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            color: var(--black);
+        }
+
+        .nav-icon:hover {
+            color: var(--gold);
+            transform: scale(1.1);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .hamburger span {
+            width: 22px;
+            height: 1px;
+            background: var(--black);
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100vh;
+            background: var(--cream);
+            padding: 8rem 5%;
+            transition: right 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 999;
+            overflow-y: auto;
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu-links {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .mobile-menu-links a {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            letter-spacing: 0.05em;
+            color: var(--black);
+            text-decoration: none;
+            transition: all 0.4s ease;
+            border-bottom: 1px solid transparent;
+            padding-bottom: 0.5rem;
+            font-weight: 400;
+        }
+
+        .mobile-menu-links a:hover {
+            color: var(--gold);
+            border-bottom-color: var(--gold);
+            padding-left: 1rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(to bottom, var(--cream) 0%, var(--light-beige) 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(201, 169, 97, 0.08) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.3; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 2rem;
+            animation: fadeInUp 1.5s ease-out 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 5.5rem;
+            font-weight: 400;
+            letter-spacing: 0.25em;
+            margin-bottom: 2rem;
+            color: var(--black);
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 0.85rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--grey);
+            margin-bottom: 3.5rem;
+            font-weight: 300;
+        }
+
+        .hero-divider {
+            width: 60px;
+            height: 1px;
+            background: var(--gold);
+            margin: 2rem auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 3.5rem;
+            background: var(--black);
+            color: var(--cream);
+            text-decoration: none;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            font-weight: 400;
+            border: 1px solid var(--black);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gold);
+            transition: left 0.4s ease;
+            z-index: -1;
+        }
+
+        .cta-button:hover {
+            color: var(--black);
+            border-color: var(--gold);
+        }
+
+        .cta-button:hover::before {
+            left: 0;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 7rem 4%;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--grey);
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            color: var(--black);
+            margin-bottom: 1.5rem;
+        }
+
+        .section-divider {
+            width: 60px;
+            height: 1px;
+            background: var(--gold);
+            margin: 1.5rem auto;
+        }
+
+        .section-description {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--grey);
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        /* Collections Grid */
+        .collections {
+            background: var(--cream);
+        }
+
+        .collections-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+            margin-top: 4rem;
+        }
+
+        .collection-card {
+            aspect-ratio: 1;
+            background: var(--light-beige);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(201, 169, 97, 0.1);
+            padding: 3rem 2rem;
+        }
+
+        .collection-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 0%, rgba(201, 169, 97, 0.05) 100%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .collection-card:hover::before {
+            opacity: 1;
+        }
+
+        .collection-card:hover {
+            background: var(--cream);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px var(--shadow);
+            border-color: var(--gold);
+        }
+
+        .collection-icon {
+            font-size: 3.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.4;
+            transition: all 0.5s ease;
+        }
+
+        .collection-card:hover .collection-icon {
+            opacity: 0.7;
+            transform: scale(1.1);
+        }
+
+        .collection-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .collection-card:hover .collection-name {
+            color: var(--gold);
+        }
+
+        .collection-count {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            color: var(--grey);
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        /* Featured Section */
+        .featured {
+            background: var(--light-beige);
+            padding: 8rem 4%;
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .featured-item {
+            background: var(--cream);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            border: 1px solid transparent;
+        }
+
+        .featured-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px var(--shadow-heavy);
+            border-color: rgba(201, 169, 97, 0.2);
+        }
+
+        .featured-image {
+            aspect-ratio: 3/4;
+            background: var(--light-grey);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .featured-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.03) 100%);
+        }
+
+        .placeholder-img {
+            font-size: 5rem;
+            transition: transform 0.5s ease;
+            opacity: 0.5;
+        }
+
+        .featured-item:hover .placeholder-img {
+            transform: scale(1.1);
+            opacity: 0.7;
+        }
+
+        .featured-info {
+            padding: 2rem 1.5rem;
+            text-align: center;
+        }
+
+        .featured-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+            color: var(--black);
+        }
+
+        .featured-description {
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            color: var(--grey);
+            margin-bottom: 1rem;
+            font-weight: 300;
+        }
+
+        .featured-link {
+            display: inline-block;
+            color: var(--black);
+            text-decoration: none;
+            letter-spacing: 0.2em;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid transparent;
+            font-weight: 400;
+        }
+
+        .featured-link:hover {
+            color: var(--gold);
+            border-bottom-color: var(--gold);
+        }
+
+        /* Craftsmanship Section */
+        .craftsmanship {
+            background: var(--cream);
+            padding: 0;
+        }
+
+        .craftsmanship-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 600px;
+        }
+
+        .craftsmanship-text {
+            padding: 6rem 8%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: var(--light-beige);
+        }
+
+        .craftsmanship-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            margin-bottom: 2rem;
+            color: var(--black);
+        }
+
+        .craftsmanship-description {
+            font-size: 1rem;
+            line-height: 1.9;
+            color: var(--grey);
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        .craftsmanship-features {
+            list-style: none;
+            margin-bottom: 3rem;
+        }
+
+        .craftsmanship-features li {
+            padding: 1rem 0;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            color: var(--grey);
+            border-bottom: 1px solid rgba(201, 169, 97, 0.15);
+            font-weight: 300;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .craftsmanship-features li::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+        }
+
+        .craftsmanship-image {
+            background: var(--beige);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .craftsmanship-image::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(201, 169, 97, 0.1) 0%, transparent 100%);
+        }
+
+        .placeholder-image {
+            text-align: center;
+            color: var(--gold);
+            opacity: 0.3;
+        }
+
+        .placeholder-image span {
+            font-size: 6rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: var(--light-beige);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .testimonial-card {
+            background: var(--cream);
+            padding: 3rem 2.5rem;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(201, 169, 97, 0.1);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px var(--shadow);
+            border-color: rgba(201, 169, 97, 0.3);
+        }
+
+        .testimonial-stars {
+            color: var(--gold);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            letter-spacing: 0.3rem;
+        }
+
+        .testimonial-text {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            font-style: italic;
+            margin-bottom: 2rem;
+            color: var(--grey);
+            font-weight: 300;
+        }
+
+        .testimonial-author {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            color: var(--black);
+            font-weight: 400;
+        }
+
+        /* Stores */
+        .stores {
+            background: var(--cream);
+        }
+
+        .stores-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .store-card {
+            text-align: center;
+            padding: 3rem 2rem;
+            transition: all 0.4s ease;
+            background: var(--light-beige);
+            border: 1px solid transparent;
+        }
+
+        .store-card:hover {
+            background: var(--cream);
+            border-color: rgba(201, 169, 97, 0.3);
+            box-shadow: 0 15px 30px var(--shadow);
+        }
+
+        .store-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.5;
+        }
+
+        .store-city {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+
+        .store-address {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            color: var(--grey);
+            font-weight: 300;
+        }
+
+        .store-hours {
+            font-size: 0.75rem;
+            color: var(--grey);
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.05em;
+            font-weight: 300;
+        }
+
+        .store-link {
+            display: inline-block;
+            color: var(--black);
+            text-decoration: none;
+            letter-spacing: 0.2em;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid transparent;
+            font-weight: 400;
+        }
+
+        .store-link:hover {
+            color: var(--gold);
+            border-bottom-color: var(--gold);
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: var(--black);
+            color: var(--cream);
+            text-align: center;
+            padding: 6rem 4%;
+        }
+
+        .newsletter-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .newsletter-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+            color: var(--cream);
+        }
+
+        .newsletter-text {
+            font-size: 0.9rem;
+            line-height: 1.8;
+            margin-bottom: 3rem;
+            color: rgba(250, 248, 245, 0.7);
+            font-weight: 300;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0;
+            max-width: 500px;
+            margin: 0 auto;
+            border: 1px solid rgba(201, 169, 97, 0.3);
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 1.2rem 2rem;
+            border: none;
+            background: transparent;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+            outline: none;
+            color: var(--cream);
+            font-weight: 300;
+        }
+
+        .newsletter-input::placeholder {
+            color: rgba(250, 248, 245, 0.4);
+        }
+
+        .newsletter-button {
+            padding: 1.2rem 2.5rem;
+            background: var(--gold);
+            color: var(--black);
+            border: none;
+            cursor: pointer;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s ease;
+            font-weight: 400;
+        }
+
+        .newsletter-button:hover {
+            background: var(--cream);
+        }
+
+        /* About */
+        .about {
+            background: var(--light-beige);
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-text {
+            font-size: 1.05rem;
+            line-height: 2;
+            font-weight: 300;
+            letter-spacing: 0.02em;
+            margin-bottom: 2.5rem;
+            color: var(--grey);
+        }
+
+        .signature {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 400;
+            font-style: italic;
+            color: var(--gold);
+            margin-top: 3rem;
+            letter-spacing: 0.1em;
+        }
+
+        /* Contact */
+        .contact {
+            padding: 6rem 4%;
+            background: var(--cream);
+            text-align: center;
+        }
+
+        .contact-methods {
+            display: flex;
+            justify-content: center;
+            gap: 5rem;
+            margin-top: 4rem;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            color: var(--gold);
+        }
+
+        .contact-item:hover .contact-icon {
+            background: var(--gold);
+            color: var(--black);
+            transform: scale(1.05);
+        }
+
+        .contact-label {
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            color: var(--grey);
+            font-weight: 400;
+        }
+
+        .contact-link {
+            color: var(--black);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 300;
+        }
+
+        .contact-link:hover {
+            color: var(--gold);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            color: var(--cream);
+            padding: 3rem 4%;
+            border-top: 1px solid rgba(201, 169, 97, 0.2);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            letter-spacing: 0.4em;
+            font-weight: 400;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 3rem;
+        }
+
+        .footer-links a {
+            color: rgba(250, 248, 245, 0.6);
+            text-decoration: none;
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            transition: color 0.3s ease;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        /* Modal & Carousel */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.96);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            width: 90%;
+            max-width: 1300px;
+            background: var(--cream);
+            padding: 4rem;
+            position: relative;
+            animation: modalSlideIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            width: 45px;
+            height: 45px;
+            background: transparent;
+            border: 1px solid var(--black);
+            color: var(--black);
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+            font-weight: 300;
+        }
+
+        .modal-close:hover {
+            background: var(--black);
+            color: var(--cream);
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-subtitle {
+            font-size: 0.75rem;
+            letter-spacing: 0.3em;
+            color: var(--grey);
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .carousel-wrapper {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            display: flex;
+            gap: 4rem;
+            padding: 2rem;
+        }
+
+        .carousel-image {
+            flex: 1;
+            aspect-ratio: 4/5;
+            background: var(--light-grey);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(201, 169, 97, 0.2);
+        }
+
+        .carousel-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.02) 100%);
+        }
+
+        .placeholder-jewelry {
+            font-size: 8rem;
+            opacity: 0.3;
+        }
+
+        .carousel-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .carousel-item-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            margin-bottom: 1.5rem;
+            color: var(--black);
+        }
+
+        .carousel-item-description {
+            font-size: 1rem;
+            line-height: 1.9;
+            color: var(--grey);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .carousel-item-price {
+            font-size: 1.8rem;
+            color: var(--gold);
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            margin-bottom: 2.5rem;
+        }
+
+        .carousel-item-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+            border-top: 1px solid rgba(201, 169, 97, 0.2);
+            border-bottom: 1px solid rgba(201, 169, 97, 0.2);
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .detail-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--grey);
+            font-weight: 400;
+        }
+
+        .detail-value {
+            font-size: 0.95rem;
+            color: var(--black);
+            font-weight: 300;
+        }
+
+        .carousel-cta {
+            display: inline-block;
+            padding: 1.1rem 3rem;
+            background: var(--black);
+            color: var(--cream);
+            text-decoration: none;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            transition: all 0.3s ease;
+            align-self: flex-start;
+            font-weight: 400;
+            border: 1px solid var(--black);
+        }
+
+        .carousel-cta:hover {
+            background: var(--gold);
+            color: var(--black);
+            border-color: var(--gold);
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: rgba(250, 248, 245, 0.95);
+            border: 1px solid rgba(201, 169, 97, 0.3);
+            color: var(--black);
+            font-size: 1.8rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+            font-weight: 300;
+        }
+
+        .carousel-nav:hover {
+            background: var(--gold);
+            color: var(--black);
+            border-color: var(--gold);
+        }
+
+        .carousel-prev {
+            left: 2rem;
+        }
+
+        .carousel-next {
+            right: 2rem;
+        }
+
+        .carousel-indicators {
+            display: flex;
+            gap: 0.8rem;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+
+        .indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid var(--grey);
+        }
+
+        .indicator.active {
+            background: var(--gold);
+            border-color: var(--gold);
+            transform: scale(1.2);
+        }
+
+        .indicator:hover {
+            border-color: var(--gold);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .collections-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .featured-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .testimonials-grid, .stores-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .craftsmanship-content {
+                grid-template-columns: 1fr;
+            }
+
+            .carousel-slide {
+                flex-direction: column;
+            }
+
+            .carousel-image {
+                aspect-ratio: 16/9;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .collections-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-methods {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 2rem;
+                text-align: center;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .modal-content {
+                padding: 2rem;
+            }
+
+            .carousel-nav {
+                width: 40px;
+                height: 40px;
+                font-size: 1.5rem;
+            }
+
+            .carousel-prev {
+                left: 1rem;
+            }
+
+            .carousel-next {
+                right: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">VÉON</a>
+            <ul class="nav-links">
+                <li><a href="#colecciones">Colecciones</a></li>
+                <li><a href="#joyeria">Haute Joaillerie</a></li>
+                <li><a href="#nosotros">La Maison</a></li>
+                <li><a href="#tiendas">Boutiques</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="nav-icon" title="Buscar">⌕</div>
+                <div class="nav-icon" title="Cuenta">◯</div>
+                <div class="nav-icon" title="Favoritos">♡</div>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <ul class="mobile-menu-links">
+            <li><a href="#colecciones">Colecciones</a></li>
+            <li><a href="#joyeria">Haute Joaillerie</a></li>
+            <li><a href="#nosotros">La Maison</a></li>
+            <li><a href="#tiendas">Boutiques</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">VÉON</h1>
+            <div class="hero-divider"></div>
+            <p class="hero-subtitle">Haute Joaillerie depuis 1896</p>
+            <a href="#colecciones" class="cta-button">Découvrir</a>
+        </div>
+    </section>
+
+    <!-- Collections Section -->
+    <section id="colecciones" class="collections">
+        <div class="section-header">
+            <p class="section-label">Nuestras Colecciones</p>
+            <h2 class="section-title">L'Art de la Joaillerie</h2>
+            <div class="section-divider"></div>
+            <p class="section-description">
+                Cada colección VÉON es una celebración de la artesanía excepcional y el diseño atemporal,
+                creada para aquellos que aprecian la verdadera elegancia.
+            </p>
+        </div>
+        <div class="collections-grid">
+            <div class="collection-card" data-collection="joyeria">
+                <div class="collection-icon">◇</div>
+                <h3 class="collection-name">Joyería</h3>
+                <p class="collection-count">Colección General</p>
+            </div>
+            <div class="collection-card" data-collection="anillos">
+                <div class="collection-icon">○</div>
+                <h3 class="collection-name">Anillos</h3>
+                <p class="collection-count">Símbolos de eternidad</p>
+            </div>
+            <div class="collection-card" data-collection="collares">
+                <div class="collection-icon">◊</div>
+                <h3 class="collection-name">Collares</h3>
+                <p class="collection-count">Elegancia al cuello</p>
+            </div>
+            <div class="collection-card" data-collection="pulseras">
+                <div class="collection-icon">◈</div>
+                <h3 class="collection-name">Pulseras</h3>
+                <p class="collection-count">Delicadeza refinada</p>
+            </div>
+            <div class="collection-card" data-collection="aretes">
+                <div class="collection-icon">✦</div>
+                <h3 class="collection-name">Aretes</h3>
+                <p class="collection-count">Marco perfecto</p>
+            </div>
+            <div class="collection-card" data-collection="edicion-limitada">
+                <div class="collection-icon">✧</div>
+                <h3 class="collection-name">Édition Limitée</h3>
+                <p class="collection-count">Piezas únicas</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section id="joyeria" class="featured">
+        <div class="section-header">
+            <p class="section-label">Selección Destacada</p>
+            <h2 class="section-title">Pièces Signature</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="featured-grid">
+            <div class="featured-item">
+                <div class="featured-image">
+                    <div class="placeholder-img">◇</div>
+                </div>
+                <div class="featured-info">
+                    <h3 class="featured-name">Étoile</h3>
+                    <p class="featured-description">Diamants blancs · Or blanc 18k</p>
+                    <a href="#" class="featured-link">Découvrir</a>
+                </div>
+            </div>
+            <div class="featured-item">
+                <div class="featured-image">
+                    <div class="placeholder-img">○</div>
+                </div>
+                <div class="featured-info">
+                    <h3 class="featured-name">Lumière</h3>
+                    <p class="featured-description">Saphir bleu · Or jaune 18k</p>
+                    <a href="#" class="featured-link">Découvrir</a>
+                </div>
+            </div>
+            <div class="featured-item">
+                <div class="featured-image">
+                    <div class="placeholder-img">◊</div>
+                </div>
+                <div class="featured-info">
+                    <h3 class="featured-name">Céleste</h3>
+                    <p class="featured-description">Diamants · Platine</p>
+                    <a href="#" class="featured-link">Découvrir</a>
+                </div>
+            </div>
+            <div class="featured-item">
+                <div class="featured-image">
+                    <div class="placeholder-img">◈</div>
+                </div>
+                <div class="featured-info">
+                    <h3 class="featured-name">Aurore</h3>
+                    <p class="featured-description">Perles · Or rose 18k</p>
+                    <a href="#" class="featured-link">Découvrir</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Craftsmanship Section -->
+    <section class="craftsmanship">
+        <div class="craftsmanship-content">
+            <div class="craftsmanship-text">
+                <p class="section-label">Savoir-Faire</p>
+                <h2 class="craftsmanship-title">L'Excellence Artisanale</h2>
+                <div class="section-divider" style="margin-left: 0;"></div>
+                <p class="craftsmanship-description">
+                    Cada creación VÉON es el resultado de generaciones de maestría artesanal. 
+                    Nuestros artesanos combinan técnicas centenarias con innovación contemporánea 
+                    para crear piezas que trascienden el tiempo.
+                </p>
+                <ul class="craftsmanship-features">
+                    <li>Or 18 carats certifié</li>
+                    <li>Diamants certifiés GIA</li>
+                    <li>Garantie à vie</li>
+                    <li>Service de personnalisation</li>
+                </ul>
+                <a href="#contacto" class="cta-button">Prendre Rendez-vous</a>
+            </div>
+            <div class="craftsmanship-image">
+                <div class="placeholder-image">
+                    <span>⚒</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="section-header">
+            <p class="section-label">Témoignages</p>
+            <h2 class="section-title">Nos Clients</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★ ★ ★ ★ ★</div>
+                <p class="testimonial-text">
+                    Une expérience exceptionnelle du début à la fin. L'attention aux détails 
+                    et la qualité incomparable font de VÉON une maison de joaillerie à part.
+                </p>
+                <p class="testimonial-author">María González</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★ ★ ★ ★ ★</div>
+                <p class="testimonial-text">
+                    L'élégance et la sophistication de VÉON ont dépassé toutes mes attentes. 
+                    Le service personnalisé a rendu cette expérience vraiment inoubliable.
+                </p>
+                <p class="testimonial-author">Carlos Mendoza</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★ ★ ★ ★ ★</div>
+                <p class="testimonial-text">
+                    Chaque pièce est une œuvre d'art. La qualité des matériaux et l'artisanat 
+                    sont exceptionnels. VÉON incarne le vrai luxe.
+                </p>
+                <p class="testimonial-author">Ana Rodríguez</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stores Section -->
+    <section id="tiendas" class="stores">
+        <div class="section-header">
+            <p class="section-label">Nos Boutiques</p>
+            <h2 class="section-title">Visitez-Nous</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="stores-grid">
+            <div class="store-card">
+                <div class="store-icon">◆</div>
+                <h3 class="store-city">México</h3>
+                <p class="store-address">
+                    Av. Presidente Masaryk 430<br>
+                    Polanco, CDMX
+                </p>
+                <p class="store-hours">Lun - Sam · 10h00 - 20h00</p>
+                <a href="#" class="store-link">Voir la carte</a>
+            </div>
+            <div class="store-card">
+                <div class="store-icon">◆</div>
+                <h3 class="store-city">Monterrey</h3>
+                <p class="store-address">
+                    Av. Gómez Morín 3000<br>
+                    San Pedro Garza García
+                </p>
+                <p class="store-hours">Lun - Sam · 10h00 - 20h00</p>
+                <a href="#" class="store-link">Voir la carte</a>
+            </div>
+            <div class="store-card">
+                <div class="store-icon">◆</div>
+                <h3 class="store-city">Guadalajara</h3>
+                <p class="store-address">
+                    Av. Acueducto 4851<br>
+                    Puerta de Hierro
+                </p>
+                <p class="store-hours">Lun - Sam · 10h00 - 20h00</p>
+                <a href="#" class="store-link">Voir la carte</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="newsletter-content">
+            <h2 class="newsletter-title">La Newsletter VÉON</h2>
+            <div class="section-divider"></div>
+            <p class="newsletter-text">
+                Recevez en exclusivité nos nouvelles collections, invitations privées 
+                et actualités de la Maison.
+            </p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Votre adresse e-mail" class="newsletter-input" required>
+                <button type="submit" class="newsletter-button">S'inscrire</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="nosotros" class="about">
+        <div class="section-header">
+            <p class="section-label">Notre Histoire</p>
+            <h2 class="section-title">La Maison VÉON</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="about-content">
+            <p class="about-text">
+                Depuis 1896, la Maison VÉON perpétue l'excellence de la haute joaillerie française. 
+                Chaque création naît de la fusion harmonieuse entre savoir-faire ancestral et vision contemporaine, 
+                donnant vie à des pièces intemporelles qui célèbrent les moments les plus précieux.
+            </p>
+            <p class="about-text">
+                Notre philosophie repose sur trois piliers fondamentaux : l'excellence des matériaux, 
+                la maîtrise artisanale et l'exclusivité du design. Chaque détail est méticuleusement 
+                considéré pour créer des œuvres d'art qui se transmettent de génération en génération.
+            </p>
+            <div class="signature">VÉON</div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="contact">
+        <div class="section-header">
+            <p class="section-label">Contactez-Nous</p>
+            <h2 class="section-title">À Votre Service</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="contact-methods">
+            <div class="contact-item">
+                <div class="contact-icon">◆</div>
+                <span class="contact-label">Boutiques</span>
+                <a href="#tiendas" class="contact-link">Trouver une boutique</a>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">✉</div>
+                <span class="contact-label">E-mail</span>
+                <a href="mailto:contact@veon.com" class="contact-link">contact@veon.com</a>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">☎</div>
+                <span class="contact-label">Téléphone</span>
+                <a href="tel:+5212345678" class="contact-link">+52 1 234 567 890</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">VÉON</div>
+            <div class="footer-links">
+                <a href="#">Confidentialité</a>
+                <a href="#">Conditions</a>
+                <a href="#">© 2026 Maison VÉON</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for Jewelry Gallery -->
+    <div class="modal" id="jewelry-modal">
+        <div class="modal-content">
+            <button class="modal-close">×</button>
+            <div class="modal-header">
+                <h2 class="modal-title" id="modal-title">Collection</h2>
+                <p class="modal-subtitle" id="modal-subtitle">Haute Joaillerie</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="carousel-container">
+                <button class="carousel-nav carousel-prev">‹</button>
+                <div class="carousel-wrapper" id="carousel-wrapper"></div>
+                <button class="carousel-nav carousel-next">›</button>
+            </div>
+            <div class="carousel-indicators" id="carousel-indicators"></div>
+        </div>
+    </div>
+
+    <script>
+        // Jewelry Collections Data
+        const jewelryData = {
+            'joyeria': {
+                title: 'Joyería Fina',
+                subtitle: 'Collection Générale',
+                items: [
+                    {
+                        name: 'Set Constellation',
+                        description: 'Ensemble exclusif comprenant collier, boucles d\'oreilles et bague ornés de diamants blancs sertis dans de l\'or blanc 18 carats. Un design qui capture l\'élégance stellaire et la perfection intemporelle.',
+                        price: '$125,000 MXN',
+                        material: 'Or blanc 18k',
+                        stones: 'Diamants blancs',
+                        icon: '◇'
+                    },
+                    {
+                        name: 'Broche Imperial',
+                        description: 'Broche vintage orné de saphirs et diamants en or jaune. Pièce de collection inspirée de la joaillerie Art Déco, symbole d\'élégance et de raffinement.',
+                        price: '$95,000 MXN',
+                        material: 'Or jaune 18k',
+                        stones: 'Saphirs et diamants',
+                        icon: '◊'
+                    },
+                    {
+                        name: 'Gargantilla Renaissance',
+                        description: 'Collier ras-du-cou élaboré avec des perles de culture et des détails en or rose. L\'élégance classique réinventée avec une touche contemporaine.',
+                        price: '$78,000 MXN',
+                        material: 'Or rose 18k',
+                        stones: 'Perles de culture',
+                        icon: '◈'
+                    }
+                ]
+            },
+            'anillos': {
+                title: 'Bagues',
+                subtitle: 'Symboles d\'Éternité',
+                items: [
+                    {
+                        name: 'Bague Lumière',
+                        description: 'Bague de fiançailles avec saphir bleu central entouré de diamants en or blanc. Un symbole d\'amour éternel qui capture la lumière et l\'élégance.',
+                        price: '$145,000 MXN',
+                        material: 'Or blanc 18k',
+                        stones: 'Saphir bleu et diamants',
+                        icon: '○'
+                    },
+                    {
+                        name: 'Alliance Éternité',
+                        description: 'Alliance ornée de diamants sertis sur tout le pourtour. La perfection dans chaque détail pour célébrer un amour sans fin.',
+                        price: '$89,000 MXN',
+                        material: 'Platine',
+                        stones: 'Diamants',
+                        icon: '◇'
+                    },
+                    {
+                        name: 'Solitaire Royal',
+                        description: 'Bague solitaire avec diamant taille brillant serti sur six griffes. Un classique intemporel qui incarne l\'élégance pure.',
+                        price: '$175,000 MXN',
+                        material: 'Platine',
+                        stones: 'Diamant 1.5ct',
+                        icon: '◊'
+                    },
+                    {
+                        name: 'Trilogie Romance',
+                        description: 'Bague trilogie représentant passé, présent et futur avec trois diamants parfaits. L\'histoire d\'amour éternelle en trois actes.',
+                        price: '$112,000 MXN',
+                        material: 'Or blanc 18k',
+                        stones: 'Trois diamants',
+                        icon: '◈'
+                    }
+                ]
+            },
+            'collares': {
+                title: 'Colliers',
+                subtitle: 'Élégance au Cou',
+                items: [
+                    {
+                        name: 'Collier Étoile',
+                        description: 'Collier avec pendentif en forme d\'étoile serti de diamants sur une chaîne délicate en or blanc. Brille de sa propre lumière.',
+                        price: '$98,000 MXN',
+                        material: 'Or blanc 18k',
+                        stones: 'Diamants blancs',
+                        icon: '✦'
+                    },
+                    {
+                        name: 'Rivière Luxe',
+                        description: 'Collier rivière avec diamants gradués qui s\'écoulent en parfaite harmonie. Le luxe incomparable dans sa forme la plus pure.',
+                        price: '$385,000 MXN',
+                        material: 'Platine',
+                        stones: 'Diamants gradués',
+                        icon: '◇'
+                    },
+                    {
+                        name: 'Perle Baroque',
+                        description: 'Collier de perles baroques avec fermoir en or rose et diamants. La sophistication naturelle sublimée par l\'art joaillier.',
+                        price: '$125,000 MXN',
+                        material: 'Or rose 18k',
+                        stones: 'Perles baroques',
+                        icon: '○'
+                    },
+                    {
+                        name: 'Pendentif Mystique',
+                        description: 'Pendentif avec émeraude centrale entourée d\'un halo de diamants. Mystère et élégance en parfaite harmonie.',
+                        price: '$165,000 MXN',
+                        material: 'Or jaune 18k',
+                        stones: 'Émeraude et diamants',
+                        icon: '◊'
+                    }
+                ]
+            },
+            'pulseras': {
+                title: 'Bracelets',
+                subtitle: 'Délicatesse au Poignet',
+                items: [
+                    {
+                        name: 'Bracelet Céleste',
+                        description: 'Bracelet tennis avec diamants en ligne parfaite. L\'élégance qui ne se démode jamais, symbole de raffinement absolu.',
+                        price: '$215,000 MXN',
+                        material: 'Platine',
+                        stones: 'Diamants',
+                        icon: '◇'
+                    },
+                    {
+                        name: 'Bracelet Serpenti',
+                        description: 'Bracelet inspiré de la forme du serpent avec écailles en or et yeux d\'émeraude. Symbole de sagesse et de transformation.',
+                        price: '$156,000 MXN',
+                        material: 'Or jaune 18k',
+                        stones: 'Émeraudes',
+                        icon: '◈'
+                    },
+                    {
+                        name: 'Chaîne Délicate',
+                        description: 'Bracelet chaîne fine avec charm en diamant. Le minimalisme sophistiqué à son apogée.',
+                        price: '$65,000 MXN',
+                        material: 'Or blanc 18k',
+                        stones: 'Diamant',
+                        icon: '○'
+                    },
+                    {
+                        name: 'Jonc Héritage',
+                        description: 'Bracelet rigide avec gravures artisanales et saphirs incrustés. Un héritage familial qui traverse les générations.',
+                        price: '$189,000 MXN',
+                        material: 'Or rose 18k',
+                        stones: 'Saphirs',
+                        icon: '◊'
+                    }
+                ]
+            },
+            'aretes': {
+                title: 'Boucles d\'Oreilles',
+                subtitle: 'Cadre Parfait du Visage',
+                items: [
+                    {
+                        name: 'Boucles Aurore',
+                        description: 'Boucles d\'oreilles avec perles australiennes et détails en or rose. La luminosité naturelle sublimée par l\'excellence.',
+                        price: '$92,000 MXN',
+                        material: 'Or rose 18k',
+                        stones: 'Perles australiennes',
+                        icon: '○'
+                    },
+                    {
+                        name: 'Puces Brillance',
+                        description: 'Boucles d\'oreilles solitaires avec diamants taille brillant en serti martini. Le classique parfait pour toutes les occasions.',
+                        price: '$135,000 MXN',
+                        material: 'Platine',
+                        stones: 'Diamants 1ct chacun',
+                        icon: '◇'
+                    },
+                    {
+                        name: 'Pendantes Opulence',
+                        description: 'Boucles d\'oreilles longues type chandelier avec cascade de diamants. Le drame et l\'élégance dans leur expression ultime.',
+                        price: '$245,000 MXN',
+                        material: 'Or blanc 18k',
+                        stones: 'Diamants',
+                        icon: '◊'
+                    },
+                    {
+                        name: 'Créoles Moderne',
+                        description: 'Créoles contemporaines avec pavage de diamants. La polyvalence sophistiquée pour la femme moderne.',
+                        price: '$118,000 MXN',
+                        material: 'Or jaune 18k',
+                        stones: 'Diamants pavés',
+                        icon: '◈'
+                    }
+                ]
+            },
+            'edicion-limitada': {
+                title: 'Édition Limitée',
+                subtitle: 'Pièces Uniques de Collection',
+                items: [
+                    {
+                        name: 'Diadème Impérial',
+                        description: 'Diadème unique avec diamants et saphirs dans un design Art Nouveau. Seulement 3 pièces dans le monde. Chef-d\'œuvre de haute joaillerie.',
+                        price: '$1,850,000 MXN',
+                        material: 'Platine',
+                        stones: 'Diamants et saphirs',
+                        icon: '◊'
+                    },
+                    {
+                        name: 'Broche Phoenix',
+                        description: 'Broche sculpturale représentant un phénix avec rubis, diamants et émail. Une pièce de musée qui symbolise la renaissance et l\'éternité.',
+                        price: '$975,000 MXN',
+                        material: 'Or jaune 18k',
+                        stones: 'Rubis et diamants',
+                        icon: '◇'
+                    },
+                    {
+                        name: 'Parure Maharaja',
+                        description: 'Ensemble complet inspiré de la royauté indienne avec émeraudes colombiennes. L\'exclusivité absolue pour les connaisseurs.',
+                        price: '$2,350,000 MXN',
+                        material: 'Or 24k et platine',
+                        stones: 'Émeraudes colombiennes',
+                        icon: '◈'
+                    }
+                ]
+            }
+        };
+
+        // Modal and Carousel functionality
+        const modal = document.getElementById('jewelry-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalSubtitle = document.getElementById('modal-subtitle');
+        const carouselWrapper = document.getElementById('carousel-wrapper');
+        const carouselIndicators = document.getElementById('carousel-indicators');
+        const closeBtn = document.querySelector('.modal-close');
+        const prevBtn = document.querySelector('.carousel-prev');
+        const nextBtn = document.querySelector('.carousel-next');
+
+        let currentIndex = 0;
+        let currentCollection = null;
+
+        function openModal(collectionKey) {
+            currentCollection = jewelryData[collectionKey];
+            currentIndex = 0;
+            
+            modalTitle.textContent = currentCollection.title;
+            modalSubtitle.textContent = currentCollection.subtitle;
+            
+            carouselWrapper.innerHTML = currentCollection.items.map((item, index) => `
+                <div class="carousel-slide">
+                    <div class="carousel-image">
+                        <div class="placeholder-jewelry">${item.icon}</div>
+                    </div>
+                    <div class="carousel-info">
+                        <h3 class="carousel-item-name">${item.name}</h3>
+                        <p class="carousel-item-description">${item.description}</p>
+                        <p class="carousel-item-price">${item.price}</p>
+                        <div class="carousel-item-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Matériau</span>
+                                <span class="detail-value">${item.material}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Pierres</span>
+                                <span class="detail-value">${item.stones}</span>
+                            </div>
+                        </div>
+                        <a href="#contacto" class="carousel-cta" onclick="closeModal()">Demander Information</a>
+                    </div>
+                </div>
+            `).join('');
+            
+            carouselIndicators.innerHTML = currentCollection.items.map((_, index) => `
+                <div class="indicator ${index === 0 ? 'active' : ''}" data-index="${index}"></div>
+            `).join('');
+            
+            document.querySelectorAll('.indicator').forEach(indicator => {
+                indicator.addEventListener('click', () => {
+                    goToSlide(parseInt(indicator.dataset.index));
+                });
+            });
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function goToSlide(index) {
+            const totalSlides = currentCollection.items.length;
+            currentIndex = (index + totalSlides) % totalSlides;
+            
+            carouselWrapper.style.transform = `translateX(-${currentIndex * 100}%)`;
+            
+            document.querySelectorAll('.indicator').forEach((indicator, i) => {
+                indicator.classList.toggle('active', i === currentIndex);
+            });
+        }
+
+        function nextSlide() {
+            goToSlide(currentIndex + 1);
+        }
+
+        function prevSlide() {
+            goToSlide(currentIndex - 1);
+        }
+
+        // Event listeners
+        document.querySelectorAll('.collection-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const collection = card.dataset.collection;
+                openModal(collection);
+            });
+        });
+
+        closeBtn.addEventListener('click', closeModal);
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (!modal.classList.contains('active')) return;
+            
+            if (e.key === 'Escape') closeModal();
+            if (e.key === 'ArrowLeft') prevSlide();
+            if (e.key === 'ArrowRight') nextSlide();
+        });
+
+        // Hamburger menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.mobile-menu-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.05,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.collection-card, .featured-item, .store-card, .testimonial-card').forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = `all 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${index * 0.08}s`;
+            observer.observe(card);
+        });
+
+        // Newsletter form
+        document.querySelector('.newsletter-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.querySelector('.newsletter-input').value;
+            alert('Merci de votre inscription ! Nous vous tiendrons informé de nos nouveautés.');
+            document.querySelector('.newsletter-input').value = '';
+        });
+    </script>
+</body>
+</html>
