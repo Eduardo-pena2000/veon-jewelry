@@ -88,6 +88,7 @@ export const jewelryData: Record<string, CollectionData> = {
     'collares': {
         title: 'Colliers',
         subtitle: 'Élégance au Cou',
+        heroImage: '/images/collares-hero.jpeg',
         items: [
             {
                 name: 'Collier Étoile',
@@ -126,6 +127,7 @@ export const jewelryData: Record<string, CollectionData> = {
     'pulseras': {
         title: 'Bracelets',
         subtitle: 'Délicatesse au Poignet',
+        heroImage: '/images/pulseras-hero.jpeg',
         items: [
             {
                 name: 'Bracelet Céleste',

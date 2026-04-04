@@ -15,4 +15,5 @@ export interface CartContextType {
     toggleCart: () => void;
     cartTotal: number;
     cartCount: number;
+    clearCart: () => void;
 }

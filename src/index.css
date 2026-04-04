@@ -18,7 +18,43 @@
     --light-grey: #EFEFEF;
     --shadow: rgba(0, 0, 0, 0.08);
     --shadow-heavy: rgba(0, 0, 0, 0.15);
+    /* Variables nuevas para los colores que tenías fijos (transparencias) */
+    --nav-bg: rgba(250, 248, 245, 0.98);
+    --text-op-70: rgba(250, 248, 245, 0.7);
+    --text-op-60: rgba(250, 248, 245, 0.6);
+    --text-op-40: rgba(250, 248, 245, 0.4);
+    background-color: #ffffff; /* Fondo claro */
 }
+
+.dark-mode {
+    --cream: #121212;
+    --beige: #2A2A2A;
+    --light-beige: #1A1A1A;
+    --black: #F5F5F5;
+    --grey: #A0A0A0;
+    --light-grey: #222222;
+    --shadow: rgba(0, 0, 0, 0.5);
+    --shadow-heavy: rgba(0, 0, 0, 0.8);
+    --nav-bg: rgba(18, 18, 18, 0.98);
+    /* Invertimos las transparencias para que se lean sobre fondos claros */
+    --text-op-70: rgba(10, 10, 10, 0.7);
+    --text-op-60: rgba(10, 10, 10, 0.6);
+    --text-op-40: rgba(10, 10, 10, 0.4);
+    --black: #F5F5F5;  /* El "negro" en modo oscuro es blanco */
+    --grey: #A0A0A0;   /* Gris claro para etiquetas */
+    
+    /* Si usas bordes en los menús, asegúrate de que se vean */
+    --shadow: rgba(255, 255, 255, 0.1);
+    background-color: #000000; /* Esto evita el flashazo */
+}
+
+.dark-mode select, 
+.dark-mode input {
+    background-color: var(--light-grey);
+    color: var(--black);
+    border-color: var(--gold);
+}
+
 
 body {
     font-family: 'Montserrat', sans-serif;
@@ -36,7 +72,7 @@ nav {
     width: 100%;
     padding: 0;
     z-index: 1000;
-    background: rgba(250, 248, 245, 0.98);
+    background: var(--nav-bg);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid rgba(201, 169, 97, 0.15);
     transition: all 0.4s ease;
@@ -520,20 +556,31 @@ section {
 }
 
 .featured-link {
+    color: var(--black) !important; /* Negro en claro, Blanco en oscuro */
+    border-bottom: 2px solid transparent !important; /* Línea invisible de 2px */
+    transition: all 0.3s ease-in-out !important;
+    text-decoration: none !important;
     display: inline-block;
-    color: var(--black);
-    text-decoration: none;
-    letter-spacing: 0.2em;
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    transition: all 0.3s ease;
-    border-bottom: 1px solid transparent;
-    font-weight: 400;
+}
+
+.dark-mode .featured-link:hover,
+.dark-mode .store-link:hover {
+    border-bottom-color: var(--gold) !important;
+    opacity: 0.9;
 }
 
 .featured-link:hover {
-    color: var(--gold);
-    border-bottom-color: var(--gold);
+/* El texto NO cambia a blanco ni a dorado (para que no se pierda) */
+    color: var(--black) !important; 
+    
+    /* La rayita de abajo se vuelve dorada y se nota */
+    border-bottom-color: var(--gold) !important;
+    
+    /* Efecto visual de que "flota" */
+    transform: translateY(-2px);
+    
+    /* Un toque de brillo para que se note el hover en modo oscuro */
+    filter: drop-shadow(0px 2px 4px rgba(201, 169, 97, 0.2));
 }
 
 /* Craftsmanship Section */
@@ -732,19 +779,22 @@ section {
 
 .store-link {
     display: inline-block;
-    color: var(--black);
+    padding: 1rem 3.5rem;
+    background: var(--black); /* Fondo oscuro por defecto */
+    color: var(--cream); /* Texto claro por defecto */
     text-decoration: none;
-    letter-spacing: 0.2em;
-    font-size: 0.7rem;
+    letter-spacing: 0.25em;
     text-transform: uppercase;
-    transition: all 0.3s ease;
-    border-bottom: 1px solid transparent;
+    font-size: 0.7rem;
     font-weight: 400;
+    border: 1px solid var(--black);
+    transition: all 0.4s ease;
 }
 
 .store-link:hover {
-    color: var(--gold);
-    border-bottom-color: var(--gold);
+    background: var(--gold); /* Fondo dorado al hacer hover */
+    color: var(--black); /* Texto oscuro para contrastar con el dorado */
+    border-color: var(--gold);
 }
 
 /* Newsletter */
@@ -773,7 +823,7 @@ section {
     font-size: 0.9rem;
     line-height: 1.8;
     margin-bottom: 3rem;
-    color: rgba(250, 248, 245, 0.7);
+    color: var(--text-op-70);
     font-weight: 300;
 }
 
@@ -799,7 +849,7 @@ section {
 }
 
 .newsletter-input::placeholder {
-    color: rgba(250, 248, 245, 0.4);
+    color: var(--text-op-40);
 }
 
 .newsletter-button {
@@ -939,7 +989,7 @@ footer {
 }
 
 .footer-links a {
-    color: rgba(250, 248, 245, 0.6);
+    color: var(--text-op-60);
     text-decoration: none;
     font-size: 0.7rem;
     letter-spacing: 0.1em;
@@ -1316,4 +1366,205 @@ footer {
     .carousel-next {
         right: 1rem;
     }
+
+}
+
+/* ============================================================
+   SOLUCIÓN GLOBAL CORREGIDA PARA BOTONES
+   ============================================================ */
+
+/* 1. EL BOTÓN PRINCIPAL (HERO / DÉCOUVRIR) */
+.cta-button {
+    transition: all 0.4s ease !important;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.cta-button:hover {
+    color: #0A0A0A !important; 
+    border-color: var(--gold) !important;
+    background: transparent !important; 
+}
+
+.cta-button:hover::before {
+    left: 0 !important;
+}
+
+/* 2. LOS LINKS DE TEXTO (SOLO COLECCIONES) */
+.featured-link {
+    color: var(--black) !important; 
+    border-bottom: 1px solid transparent !important;
+    text-decoration: none !important;
+    transition: all 0.3s ease !important;
+    display: inline-block !important;
+}
+
+.featured-link:hover {
+    color: var(--gold) !important; 
+    border-bottom: 1px solid var(--gold) !important;
+    transform: translateY(-3px) !important;
+}
+
+/* 3. EL BOTÓN DE TIENDAS (PRENDRE RENDEZ-VOUS) 
+      Lo configuramos igual que el cta-button */
+.store-link {
+    display: inline-block !important;
+    padding: 1rem 3.5rem !important;
+    background: var(--black) !important;
+    color: var(--cream) !important;
+    text-decoration: none !important;
+    letter-spacing: 0.25em !important;
+    text-transform: uppercase !important;
+    font-size: 0.7rem !important;
+    font-weight: 400 !important;
+    border: 1px solid var(--black) !important;
+    transition: all 0.4s ease !important;
+    position: relative !important; /* Necesario para el efecto */
+    overflow: hidden !important;    /* Para que el dorado no se salga */
+    z-index: 1 !important;
+}
+
+/* Añadimos el efecto de cortina dorada a store-link */
+.store-link::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--gold);
+    transition: left 0.4s ease;
+    z-index: -1;
+}
+
+.store-link:hover {
+    color: #0A0A0A !important; /* Texto oscuro sobre el dorado */
+    border-color: var(--gold) !important;
+    background: transparent !important;
+    transform: none !important; /* Quitamos el salto para que sea igual al hero */
+}
+
+.store-link:hover::before {
+    left: 0 !important;
+}
+
+/* 4. CORRECCIÓN MODO OSCURO */
+.dark-mode .cta-button:hover,
+.dark-mode .store-link:hover {
+    color: #0A0A0A !important; 
+}
+
+/* ============================================================
+   SOLUCIÓN DEFINITIVA PARA MENÚS LATERALES Y MODALES
+   ============================================================ */
+
+/* Esto afecta al Carrito, Menú de Cuenta y cualquier Drawer */
+.cart-drawer, 
+#accountDrawer, 
+.modal-content, 
+[class*="drawer"], 
+[id*="drawer"] {
+    background-color: var(--cream) !important; /* Usa el negro en modo oscuro */
+    color: var(--black) !important;            /* Usa el blanco en modo oscuro */
+}
+
+/* Forzamos a que los DIVs internos no tengan fondos blancos sólidos */
+.dark-mode .cart-drawer div, 
+.dark-mode #accountDrawer div, 
+.dark-mode .modal-content div {
+    background-color: transparent !important;
+    color: var(--black) !important;
+}
+
+/* Arreglo para Inputs y Selects dentro de esos menús */
+.dark-mode [id*="drawer"] input,
+.dark-mode [id*="drawer"] select,
+.dark-mode .modal-content select {
+    background-color: var(--light-grey) !important;
+    color: var(--black) !important;
+    border: 1px solid var(--gold) !important;
+}
+
+/* Asegurar que los títulos y textos sigan la variable */
+.dark-mode [id*="drawer"] h1, 
+.dark-mode [id*="drawer"] h2, 
+.dark-mode [id*="drawer"] p, 
+.dark-mode [id*="drawer"] span,
+.dark-mode [id*="drawer"] label {
+    color: var(--black) !important;
+}
+
+/* ============================================================
+   SOLUCIÓN FINAL (AJUSTADA AL VIDEO)
+   ============================================================ */
+
+/* 1. Atacamos la clase exacta que vi en tu video: .cart-items */
+.dark-mode .cart-items,
+.dark-mode [class*="cart-container"],
+.dark-mode .modal-content {
+    background-color: #121212 !important; /* El negro de tu modo oscuro */
+    background: #121212 !important;
+    color: #F5F5F5 !important;
+    border-color: var(--gold) !important;
+}
+
+/* 2. MUY IMPORTANTE: En el video se ve que los elementos hijos 
+      dentro de .cart-items también tienen fondos blancos */
+.dark-mode .cart-items *, 
+.dark-mode [id*="account"] *,
+.dark-mode [class*="drawer"] * {
+    /* Esto obliga a todos los hijos a heredar el fondo oscuro o ser transparentes */
+    background-color: transparent !important;
+    color: #F5F5F5 !important;
+}
+
+/* 3. Exceptuando los botones, que sí deben tener color */
+.dark-mode .cart-items button,
+.dark-mode .cart-items .btn,
+.dark-mode .cart-items .enregitrer-button {
+    background-color: var(--gold) !important;
+    color: #121212 !important;
+}
+
+/* 4. Arreglo para que el texto de los inputs se vea */
+.dark-mode .cart-items input,
+.dark-mode .cart-items select {
+    background-color: #222222 !important;
+    border: 1px solid var(--gold) !important;
+    color: white !important;
+}
+
+/* ============================================================
+   ARREGLO PARA LA SECCIÓN DE NEWSLETTER (MODO OSCURO)
+   ============================================================ */
+
+/* 1. Aseguramos que el fondo de la sección sea negro y el título blanco */
+.dark-mode .newsletter {
+    background-color: #0A0A0A !important; /* Negro puro */
+}
+
+.dark-mode .newsletter-title {
+    color: #F5F5F5 !important;
+}
+
+/* 2. El texto descriptivo */
+.dark-mode .newsletter-text {
+    color: rgba(245, 245, 245, 0.7) !important;
+}
+
+/* 3. EL INPUT (Donde escribes el correo) */
+.dark-mode .newsletter-input {
+    color: #F5F5F5 !important; /* Color de la letra al escribir */
+    background: transparent !important;
+}
+
+/* 4. EL PLACEHOLDER (El texto "E-mail" que no se ve) */
+.dark-mode .newsletter-input::placeholder {
+    color: rgba(245, 245, 245, 0.5) !important; /* Gris claro para que sea legible */
+}
+
+/* 5. EL BORDE DEL FORMULARIO */
+.dark-mode .newsletter-form {
+    border-color: var(--gold) !important; /* Que resalte en dorado */
 }

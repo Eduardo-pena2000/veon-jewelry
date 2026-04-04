@@ -1,13 +1,13 @@
 
-import Hero from '../components/Hero'
-import Collections from '../components/Collections'
-import Craftsmanship from '../components/Craftsmanship'
-import Testimonials from '../components/Testimonials'
-import Stores from '../components/Stores'
-import Newsletter from '../components/Newsletter'
-import About from '../components/About'
-import Contact from '../components/Contact'
-import { useNavigate } from 'react-router-dom';
+import Hero from '../components/Hero' //Encabezado de la página
+import Collections from '../components/Collections' //Sección de colecciones de joyas
+import Craftsmanship from '../components/Craftsmanship' //Sección que destaca la artesanía de VÉON
+import Testimonials from '../components/Testimonials' //Sección de testimonios de clientes satisfechos
+import Stores from '../components/Stores' //Sección que muestra las ubicaciones de las tiendas físicas de VÉON
+import Newsletter from '../components/Newsletter' //Sección para suscribirse al boletín de noticias de VÉON
+import About from '../components/About' //Sección que proporciona información sobre la historia y la filosofía de VÉON
+import Contact from '../components/Contact' //Sección de contacto para que los clientes puedan comunicarse con VÉON
+import { useNavigate } from 'react-router-dom'; // Hook para navegar programáticamente entre páginas
 
 const Home = () => {
     const navigate = useNavigate();

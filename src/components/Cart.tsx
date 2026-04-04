@@ -3,7 +3,7 @@ import { useCart } from '../context/CartContext';
 import { X, Minus, Plus, ShoppingBag } from 'lucide-react';
 
 const Cart = () => {
-    const { isCartOpen, toggleCart, cartItems, updateQuantity, removeFromCart, cartTotal } = useCart();
+    const { isCartOpen, toggleCart, cartItems, updateQuantity, removeFromCart, cartTotal, clearCart } = useCart();
 
     const formatPrice = (amount: number) => {
         return new Intl.NumberFormat('es-MX', {
@@ -59,9 +59,29 @@ const Cart = () => {
                     >
                         <div style={{ padding: '2rem', borderBottom: '1px solid var(--cream)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                             <h2 style={{ fontSize: '1.5rem', fontFamily: 'var(--font-serif)', color: 'var(--black)' }}>Votre Panier</h2>
-                            <button onClick={toggleCart} style={{ background: 'none', border: 'none', cursor: 'pointer', outline: 'none' }}>
-                                <X size={24} color="var(--black)" />
-                            </button>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                                {/* BOTÓN VIDER: Ahora usa la misma lógica que "Retirer" */}
+                                {cartItems.length > 0 && (
+                                    <button 
+                                        type="button"
+                                        onClick={() => clearCart()} // Forzamos ejecución con flecha
+                                        style={{ 
+                                            fontSize: '0.8rem', 
+                                            color: 'var(--gray)', 
+                                            textDecoration: 'underline', 
+                                            background: 'none', 
+                                            border: 'none', 
+                                            cursor: 'pointer',
+                                            padding: '5px' // Más área de clic
+                                        }}
+                                    >
+                                        Vider
+                                    </button>
+                                )}
+                                <button onClick={toggleCart} style={{ background: 'none', border: 'none', cursor: 'pointer', outline: 'none' }}>
+                                    <X size={24} color="var(--black)" />
+                                </button>
+                            </div>
                         </div>
 
                         <div style={{ flex: 1, overflowY: 'auto', padding: '2rem' }}>

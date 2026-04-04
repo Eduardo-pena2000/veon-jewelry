@@ -6,6 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>temp-app</title>
   </head>
+<script>
+  // Usamos documentElement para evitar el error de "body es null"
+  if (localStorage.getItem('themeMode') === 'dark') {
+    document.documentElement.classList.add('dark-mode');
+  }
+</script>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

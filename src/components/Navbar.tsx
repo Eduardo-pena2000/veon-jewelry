@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ShoppingBag } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 
-const Navbar = () => {
+const Navbar = ({ onOpenUser }: { onOpenUser: () => void }) => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const location = useLocation();
+    const navigate = useNavigate(); // Usaremos esto para navegar sin avisos
     const { toggleCart, cartCount } = useCart();
 
     const toggleMenu = () => {
@@ -16,26 +16,42 @@ const Navbar = () => {
         setIsMenuOpen(false);
     };
 
-    // Helper to determine if we are on home page for smooth scroll vs navigation
-    const getLink = (hash: string) => {
-        return location.pathname === '/' ? hash : `/${hash}`;
+    // Función para manejar el clic en los enlaces de la sección
+    const handleNavClick = (hash: string) => {
+        closeMenu();
+        // Navegamos a la raíz con el hash, esto es limpio para React Router
+        navigate(`/${hash}`);
+    };
+
+    const scrollToTop = () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
     };
 
     return (
         <>
             <nav>
                 <div className="nav-container">
-                    <Link to="/" className="logo">VÉON</Link>
+                    <Link to="/" className="logo" onClick={scrollToTop}>VÉON</Link>   
                     <ul className="nav-links">
-                        <li><a href={getLink('#colecciones')} className="nav-link">Colecciones</a></li>
-                        <li><a href={getLink('#joyeria')} className="nav-link">Haute Joaillerie</a></li>
-                        <li><a href={getLink('#nosotros')} className="nav-link">La Maison</a></li>
-                        <li><a href={getLink('#tiendas')} className="nav-link">Boutiques</a></li>
-                        <li><a href={getLink('#contacto')} className="nav-link">Contacto</a></li>
+                        {/* Usamos un span o div con estilo de link para evitar el warning del componente Link */}
+                        <li><span onClick={() => handleNavClick('#colecciones')} className="nav-link" style={{ cursor: 'pointer' }}>Colecciones</span></li>
+                        <li><span onClick={() => handleNavClick('#joyeria')} className="nav-link" style={{ cursor: 'pointer' }}>Haute Joaillerie</span></li>
+                        <li><span onClick={() => handleNavClick('#nosotros')} className="nav-link" style={{ cursor: 'pointer' }}>La Maison</span></li>
+                        <li><span onClick={() => handleNavClick('#tiendas')} className="nav-link" style={{ cursor: 'pointer' }}>Boutiques</span></li>
+                        <li><span onClick={() => handleNavClick('#contacto')} className="nav-link" style={{ cursor: 'pointer' }}>Contacto</span></li>
                     </ul>
                     <div className="nav-actions">
                         <div className="nav-icon" title="Buscar">⌕</div>
-                        <div className="nav-icon" title="Cuenta">◯</div>
+                        <div 
+                            className="nav-icon" 
+                            onClick={onOpenUser} 
+                            style={{ cursor: 'pointer' }}
+                        >
+                            ◯
+                        </div>
                         <div className="nav-icon-container" title="Panier" onClick={toggleCart} style={{ position: 'relative', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>
                             <ShoppingBag size={20} strokeWidth={1} />
                             {cartCount > 0 && (
@@ -69,11 +85,11 @@ const Navbar = () => {
 
             <div className={`mobile-menu ${isMenuOpen ? 'active' : ''}`}>
                 <ul className="mobile-menu-links">
-                    <li><a href={getLink('#colecciones')} onClick={closeMenu}>Colecciones</a></li>
-                    <li><a href={getLink('#joyeria')} onClick={closeMenu}>Haute Joaillerie</a></li>
-                    <li><a href={getLink('#nosotros')} onClick={closeMenu}>La Maison</a></li>
-                    <li><a href={getLink('#tiendas')} onClick={closeMenu}>Boutiques</a></li>
-                    <li><a href={getLink('#contacto')} onClick={closeMenu}>Contacto</a></li>
+                    <li><span onClick={() => handleNavClick('#colecciones')} style={{ cursor: 'pointer' }}>Colecciones</span></li>
+                    <li><span onClick={() => handleNavClick('#joyeria')} style={{ cursor: 'pointer' }}>Haute Joaillerie</span></li>
+                    <li><span onClick={() => handleNavClick('#nosotros')} style={{ cursor: 'pointer' }}>La Maison</span></li>
+                    <li><span onClick={() => handleNavClick('#tiendas')} style={{ cursor: 'pointer' }}>Boutiques</span></li>
+                    <li><span onClick={() => handleNavClick('#contacto')} style={{ cursor: 'pointer' }}>Contacto</span></li>
                 </ul>
             </div>
         </>
